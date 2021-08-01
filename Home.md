@@ -10,13 +10,13 @@ For this reproduction Python 3.9 is used with PyTorch.
 
 This corner detection technique works by looking at patches of 8x8 pixels and classifying them as containing a corner in the middle 4x4 pixels or not.
 
-![A patch of 8 by 8 pixels](window_8x8.jpg)
+![A patch of 8 by 8 pixels](https://github.com/noahiscool13/DLProject2021/blob/master/window_8x8.jpg)
 
 *A patch of 8 by 8 pixels, If there is a corner in the red area, the whole patch is classified to be a corner patch*
 
 The paper describes a very simple architecture with a single hidden layer of size 16.
 
-![arechitecture](argitecture.jpg)
+![arechitecture](https://github.com/noahiscool13/DLProject2021/blob/master/argitecture.jpg)
 
 In the paper, it is not discussed which activation function they use.
 In this reproduction, we use the relu activation function for the hidden layer.
@@ -46,7 +46,7 @@ The neural network learned to cheat!
 To understand what was happening we should take a look at an example.
 We will show a randomly generated line with corners, and next to it an image of where the neural network thinks the corners are.
 
-![Everything is a corner](everything_is_corner.jpg)
+![Everything is a corner](https://github.com/noahiscool13/DLProject2021/blob/master/everything_is_corner.jpg)
 
 As you can see, the neural network thinks that all parts of the line are corners!
 Looking at the training samples, this makes a lot of sense.
@@ -58,13 +58,13 @@ After running lots of experiments it turned out that having about one empty patc
 The learning curve looks very smooth, and after 4 epochs the curve flattens out.
 Every vertical line in the learning curve plot represents the end of an epoch.
 
-![Learning curve](learning_curve.png)
+![Learning curve](https://github.com/noahiscool13/DLProject2021/blob/master/learning_curve.png)
 
 With these changes the network performs very well, getting an accuracy of 93% on the test set.
 Manually looking at the output of the network also shows that it actually learned to detect corners now.
 In the following image all locations where the network thinks there is a corner are made red.
 
-![Corner detection](good_corner_detection.jpg)
+![Corner detection](https://github.com/noahiscool13/DLProject2021/blob/master/good_corner_detection.jpg)
 
 All the data that has been used for training and testing in the original paper, as well as in this reproduction, up to this point, is synthetically generated.
 We thought it would be a good way to validate how well it works in real-world scenarios.
@@ -83,13 +83,13 @@ Next to it, on the top right, there is the same frame with the edge detection ap
 On the bottom right, the locations of the detected corners are shown.
 On this specific frame, the network did a perfect job on the 'H', but it missed the bottom left corner of the 'i'.
 
-![](video_detection.jpg)
+![](https://github.com/noahiscool13/DLProject2021/blob/master/video_detection.jpg)
 
 Then for every two consecutive frames, each corner from the first frame is matched to the closest corner in the second frame.
 When the distance is within 15 pixels, an arrow is drawn in the direction of the movement, with a length equal to 5 times the moved distance.
 For a single frame this looks like this:
 
-![](arrow_frame.jpg)
+![](https://github.com/noahiscool13/DLProject2021/blob/master/arrow_frame.jpg)
 
 All the arrows point to the left.
 This is correct!
